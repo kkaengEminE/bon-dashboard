@@ -1,16 +1,13 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { Fragment, useState, useEffect, useCallback } from "react";
+import { AdSlot } from "@/components/ads/Ads";
 import { projectUpdatedAt } from "@/lib/projectDates";
 import ProjectCard from "./ProjectCard";
 import { getProjects, type Project } from "@/lib/storage";
 import { REPO_METADATA } from "@/lib/repoMetadata";
 
-export default function ProjectGrid({
-  onSelectProject,
-}: {
-  onSelectProject: (id: string) => void;
-}) {
+export default function ProjectGrid() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [sort, setSort] = useState<"name" | "updated">("name");
@@ -48,7 +45,7 @@ export default function ProjectGrid({
   }
 
   const visibleProjects = projects
-    .filter((project) => filter === "all" || project.status === filter || (filter === "testable" && project.status === "deploying"))
+    .filter((project) => filter === "developing" ? project.status === "developing" : project.status !== "developing" && (filter === "completed" ? project.status === "completed" : filter === "testable" ? Boolean(project.testUrl) : Boolean(project.testUrl) || project.status === "completed"))
     .sort((a, b) => {
       const aMetadata = REPO_METADATA[a.repositoryName || a.name];
       const bMetadata = REPO_METADATA[b.repositoryName || b.name];
@@ -65,7 +62,7 @@ export default function ProjectGrid({
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-2" role="group" aria-label="프로젝트 상태 필터">
           {[
-            ["all", "전체 보기"],
+            ["all", "공개 프로젝트"],
             ["developing", "개발 중"],
             ["testable", "테스트 가능"],
             ["completed", "완료"],
@@ -100,12 +97,14 @@ export default function ProjectGrid({
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {visibleProjects.map((project) => (
+          {visibleProjects.map((project, index) => (
+        <Fragment key={project.id}>
         <ProjectCard
           key={project.id}
           project={project}
-          onSelect={onSelectProject}
         />
+        {(index + 1) % 9 === 0 && index < visibleProjects.length - 1 && <div className="col-span-full"><AdSlot placement="feed" /></div>}
+        </Fragment>
           ))}
         </div>
       )}

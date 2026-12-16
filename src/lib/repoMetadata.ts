@@ -6,7 +6,7 @@ export const REPO_METADATA: Record<string, { title: string; description: string;
     "updatedAt": "2026-10-20T01:27:28Z"
 },
   "bon-dashboard": {
-    "title": "Getting Started",
+    "title": "BON · 개인 포트폴리오",
     "description": "This is a [Next.js](https://nextjs.org) project bootstrapped with [create-next-app](https://nextjs.org/docs/app/api-reference/cli/create-next-app).",
     "createdAt": "2026-04-21T08:07:00Z",
     "updatedAt": "2026-10-08T03:46:22Z"
@@ -48,7 +48,7 @@ export const REPO_METADATA: Record<string, { title: string; description: string;
     "updatedAt": "2026-10-08T02:21:41Z"
   },
   "repo-test-1-a": {
-    "title": "Repo Test 1 A",
+    "title": "프로젝트 등록 실험",
     "description": "repo-test-1-a 프로젝트",
     "createdAt": "2026-04-21T08:08:29Z",
     "updatedAt": "2026-10-08T02:21:32Z"
@@ -138,13 +138,13 @@ export const REPO_METADATA: Record<string, { title: string; description: string;
     "updatedAt": "2026-10-08T02:19:59Z"
   },
   "serene-zen-journey": {
-    "title": "Welcome to your Lovable project",
+    "title": "고요한 여정 · Serene Zen Journey",
     "description": "TODO: Document your project here",
     "createdAt": "2026-04-28T06:17:20Z",
     "updatedAt": "2026-10-08T02:19:55Z"
   },
   "sloth-idle": {
-    "title": "README",
+    "title": "나무늘보 키우기 · Sloth Idle",
     "description": "Sloth Idle - 나무늘보 키우기 시뮬레이션 게임",
     "createdAt": "2026-05-12T03:44:04Z",
     "updatedAt": "2026-10-08T02:19:54Z"
@@ -240,13 +240,13 @@ export const REPO_METADATA: Record<string, { title: string; description: string;
     "updatedAt": "2026-10-08T02:17:04Z"
   },
   "little-prince-planet": {
-    "title": "Getting Started",
+    "title": "어린 왕자의 행성",
     "description": "This is a [Next.js](https://nextjs.org) project bootstrapped with [create-next-app](https://nextjs.org/docs/app/api-reference/cli/create-next-app).",
     "createdAt": "2026-04-23T03:48:59Z",
     "updatedAt": "2026-10-08T02:17:04Z"
   },
   "mfcpaint2-react": {
-    "title": "React + Vite",
+    "title": "MFC Paint · 웹 그림판",
     "description": "This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.",
     "createdAt": "2026-04-21T08:08:00Z",
     "updatedAt": "2026-10-08T02:17:04Z"
@@ -264,7 +264,7 @@ export const REPO_METADATA: Record<string, { title: string; description: string;
     "updatedAt": "2026-10-08T02:16:55Z"
   },
   "kitty-arcade-haven": {
-    "title": "Welcome to your Lovable project",
+    "title": "키티 아케이드",
     "description": "URL: https://lovable.dev/projects/bf503fbe-e233-49f1-b319-178cd73960c6",
     "createdAt": "2026-04-21T08:07:44Z",
     "updatedAt": "2026-10-08T02:16:55Z"
@@ -276,7 +276,7 @@ export const REPO_METADATA: Record<string, { title: string; description: string;
     "updatedAt": "2026-10-08T02:16:54Z"
   },
   "lamp-lighter": {
-    "title": "React + TypeScript + Vite",
+    "title": "등불지기 · Lamp Lighter",
     "description": "This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.",
     "createdAt": "2026-04-21T08:07:49Z",
     "updatedAt": "2026-10-08T02:16:54Z"
@@ -324,7 +324,7 @@ export const REPO_METADATA: Record<string, { title: string; description: string;
     "updatedAt": "2026-10-08T02:16:36Z"
   },
   "deer-town": {
-    "title": "Getting Started",
+    "title": "사슴 마을 · Deer Town",
     "description": "This is a [Next.js](https://nextjs.org) project bootstrapped with [create-next-app](https://nextjs.org/docs/app/api-reference/cli/create-next-app).",
     "createdAt": "2026-05-28T05:15:50Z",
     "updatedAt": "2026-10-08T02:16:31Z"
@@ -342,7 +342,7 @@ export const REPO_METADATA: Record<string, { title: string; description: string;
     "updatedAt": "2026-10-08T02:16:30Z"
   },
   "crab-knight-idle": {
-    "title": "React + TypeScript + Vite",
+    "title": "게 기사 · Crab Knight Idle",
     "description": "This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.",
     "createdAt": "2026-06-08T03:05:55Z",
     "updatedAt": "2026-10-08T02:16:28Z"
@@ -354,7 +354,7 @@ export const REPO_METADATA: Record<string, { title: string; description: string;
     "updatedAt": "2026-10-08T02:16:21Z"
   },
   "cognitive-ui-game": {
-    "title": "Getting Started",
+    "title": "인지 UI 게임",
     "description": "This is a [Next.js](https://nextjs.org) project bootstrapped with [create-next-app](https://nextjs.org/docs/app/api-reference/cli/create-next-app).",
     "createdAt": "2026-04-21T08:07:05Z",
     "updatedAt": "2026-10-08T02:16:21Z"
@@ -390,7 +390,7 @@ export const REPO_METADATA: Record<string, { title: string; description: string;
     "updatedAt": "2026-10-08T02:15:24Z"
   },
   "ai-psychology-test": {
-    "title": "Getting Started",
+    "title": "AI 심리 테스트",
     "description": "This is a [Next.js](https://nextjs.org) project bootstrapped with [create-next-app](https://nextjs.org/docs/app/api-reference/cli/create-next-app).",
     "createdAt": "2026-04-23T03:48:54Z",
     "updatedAt": "2026-10-08T02:15:15Z"
@@ -426,3 +426,11 @@ export const REPO_METADATA: Record<string, { title: string; description: string;
     "updatedAt": "2026-06-08T08:21:27Z"
   }
 };
+
+// Boilerplate README text is not a project description.
+for (const metadata of Object.values(REPO_METADATA)) {
+  if (/This is a \[Next|This template provides|TODO: Document|^URL: https:\/\/lovable/.test(metadata.description)) {
+    metadata.description = `${metadata.title} 프로젝트. 세부 소개를 정리하고 있습니다.`;
+  }
+}
+REPO_METADATA["bon-dashboard"].description = "직접 만든 게임과 인터랙티브 실험, 웹 도구를 모은 개인 포트폴리오.";

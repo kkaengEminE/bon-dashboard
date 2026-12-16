@@ -11,6 +11,8 @@ import EditProjectModal from "@/components/project/EditProjectModal";
 import CommentSection from "@/components/comments/CommentSection";
 import { useUser } from "@/context/UserContext";
 import { getProject, incrementViewCount, type Project } from "@/lib/storage";
+import { REPO_METADATA } from "@/lib/repoMetadata";
+import { AdSlot } from "@/components/ads/Ads";
 
 export default function DashboardPage() {
   const { userName } = useUser();
@@ -28,9 +30,13 @@ export default function DashboardPage() {
     if (project) setSelectedProject(project);
   }, []);
 
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("project");
+    if (id) void handleSelectProject(id);
+  }, [handleSelectProject]);
+
   const handleBack = () => {
-    setSelectedProject(null);
-    window.dispatchEvent(new Event("project-updated"));
+    window.location.assign(window.location.pathname);
   };
 
   const refreshProject = async () => {
@@ -48,12 +54,12 @@ export default function DashboardPage() {
           <div className="px-4 sm:px-6">
             <div className="flex items-center justify-between h-14">
               <div className="flex items-center gap-3">
-                <button onClick={handleBack} className="text-gray-400 hover:text-gray-600 transition">
+                <a href="?" aria-label="포트폴리오로 돌아가기" className="text-gray-400 hover:text-gray-600 transition">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                   </svg>
-                </button>
-                <h1 className="text-lg font-bold text-gray-900 truncate">{selectedProject.name}</h1>
+                </a>
+                <h1 className="text-lg font-bold text-gray-900 truncate">{REPO_METADATA[selectedProject.repositoryName || selectedProject.name]?.title || selectedProject.title || selectedProject.name}</h1>
               </div>
               <div className="flex items-center gap-2">
                 {selectedProject.testUrl && (
@@ -89,6 +95,7 @@ export default function DashboardPage() {
               </div>
               <hr className="border-gray-100" />
               <CommentSection projectId={selectedProject.id} />
+              <AdSlot placement="detail" />
             </div>
           </div>
         </div>
@@ -116,8 +123,8 @@ export default function DashboardPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-14">
             <div className="flex items-center gap-3">
-              <h1 className="text-lg font-bold text-gray-900">BON Dashboard</h1>
-              <span className="text-xs text-gray-400 hidden sm:inline">프로젝트 검토 플랫폼</span>
+              <a href="?" className="text-lg font-bold text-gray-900 tracking-widest">BON<span className="text-indigo-500">.</span></a>
+              <span className="text-xs text-gray-400 hidden sm:inline">INDEPENDENT CREATOR</span>
             </div>
             <div className="flex items-center gap-3">
               <button onClick={() => setDarkMode(!darkMode)} className={`rounded-lg border px-3 py-2 text-xs font-semibold transition ${darkMode ? "border-cyan-400/40 text-cyan-300 hover:bg-cyan-400/10" : "border-slate-300 text-slate-700 hover:bg-slate-100"}`}>{darkMode ? "☀ 라이트" : "◐ 다크"}</button>
@@ -134,7 +141,21 @@ export default function DashboardPage() {
       </header>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <ProjectGrid onSelectProject={handleSelectProject} />
+        <section className="portfolio-hero">
+          <p className="text-xs font-semibold tracking-[.25em] text-indigo-500 mb-6">GAMES / INTERACTIVE / WEB</p>
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-gray-900 leading-[1.15]">상상을 만들고,<br /><span className="text-indigo-500">직접 플레이하다.</span></h1>
+          <p className="max-w-xl mt-7 text-base sm:text-lg text-gray-500 leading-relaxed">게임과 이야기, 작은 실험을 웹으로 만듭니다.<br />직접 만든 세계와 도구들을 여기에서 만나보세요.</p>
+          <div className="flex flex-wrap gap-4 mt-8">
+            <a href="#projects" className="rounded-full bg-indigo-600 px-6 py-3 text-sm font-semibold text-white">프로젝트 둘러보기 ↓</a>
+            <a href="https://github.com/kkaengEminE" target="_blank" rel="noopener noreferrer" className="rounded-full border border-gray-200 px-6 py-3 text-sm text-gray-600">GitHub ↗</a>
+          </div>
+        </section>
+        <section id="projects" className="scroll-mt-24">
+        <div className="mb-8 border-t border-gray-200 pt-10"><p className="text-xs tracking-widest text-gray-400 mb-2">SELECTED WORK & EXPLORATIONS</p><h2 className="text-2xl font-bold text-gray-900">프로젝트 아카이브</h2><p className="text-sm text-gray-500 mt-3">공개 프로젝트를 먼저 만나보세요. 제작 중인 작업은 개발 중 탭에 모았습니다.</p></div>
+        <ProjectGrid />
+        </section>
+        <AdSlot placement="banner" />
+        <footer className="mt-16 border-t border-gray-200 py-8 flex flex-wrap justify-between gap-3 text-xs text-gray-400"><span>BON · Games, experiments & ideas.</span><a href="https://github.com/kkaengEminE">Made by kkaengEminE ↗</a></footer>
       </main>
 
       <AddProjectModal open={showAddModal} onClose={() => setShowAddModal(false)} />

@@ -23,10 +23,8 @@ interface Project {
 
 export default function ProjectCard({
   project,
-  onSelect,
 }: {
   project: Project;
-  onSelect: (id: string) => void;
 }) {
   const metadata = REPO_METADATA[project.repositoryName || project.name];
   const lastUpdated = projectUpdatedAt(project);
@@ -34,14 +32,14 @@ export default function ProjectCard({
   const displayDescription = metadata?.description || project.description;
 
   return (
-    <button
-      onClick={() => onSelect(project.id)}
+    <a
+      href={`?project=${encodeURIComponent(project.id)}`}
       className="block w-full text-left bg-white rounded-xl border border-gray-200 hover:border-indigo-300 hover:shadow-lg transition-all duration-200 overflow-hidden group"
     >
       <ProjectPreview repository={project.repositoryName || project.name} title={displayTitle} status={project.status} />
       <div className="p-5">
         <div className="flex items-start justify-between mb-3">
-          <h3 className="font-bold text-gray-900 group-hover:text-indigo-600 transition truncate pr-2">
+          <h3 className="font-bold text-gray-900 group-hover:text-indigo-600 transition pr-2">
             {displayTitle}
           </h3>
           <StatusBadge status={project.status} />
@@ -58,14 +56,9 @@ export default function ProjectCard({
             <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
             </svg>
-            <span>테스트 URL 등록됨</span>
+            <span>프로젝트 살펴보기 ↗</span>
           </div>
         )}
-
-        <div className="flex items-center justify-between mb-3">
-          <div><span className="text-xs text-gray-500 line-through">₩{(19000 + (project.name.length * 700)).toLocaleString()}</span> <span className="ml-1 rounded bg-cyan-400/20 px-2 py-1 text-xs font-bold text-cyan-300">-{20 + (project.name.length % 5) * 5}%</span></div>
-          <strong className="text-sm text-white">₩{(9900 + (project.name.length * 300)).toLocaleString()}</strong>
-        </div>
 
         <div className="text-xs text-gray-500 mb-3">
           마지막 업데이트 · {lastUpdated ? (
@@ -103,6 +96,6 @@ export default function ProjectCard({
           </div>
         </div>
       </div>
-    </button>
+    </a>
   );
 }
